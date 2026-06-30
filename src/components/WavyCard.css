@@ -1,0 +1,42 @@
+.wavy-container {
+  position: relative;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 40px 24px;
+  text-align: center;
+  /* Top wave */
+  --mask: 
+    radial-gradient(12px at 50% 16.97px,#000 99%,#0000 101%) calc(50% - 24px) 0/48px 100%,
+    radial-gradient(12px at 50% -4.97px,#0000 99%,#000 101%) 50% 12px/48px 100% repeat-x;
+  -webkit-mask: var(--mask);
+          mask: var(--mask);
+}
+
+.wavy-container-large {
+  position: relative;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 60px 40px;
+  /* Larger waves */
+  --mask: 
+    radial-gradient(20px at 50% 28px,#000 99%,#0000 101%) calc(50% - 40px) 0/80px 100%,
+    radial-gradient(20px at 50% -8px,#0000 99%,#000 101%) 50% 20px/80px 100% repeat-x;
+  -webkit-mask: var(--mask);
+          mask: var(--mask);
+}
+
+/* For both top and bottom waves */
+.wavy-container-both {
+  position: relative;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 60px 40px;
+  
+  --mask: 
+    radial-gradient(16px at 50% 22px, #000 99%, #0000 101%) calc(50% - 32px) 0/64px 51% repeat-x,
+    radial-gradient(16px at 50% -6px, #0000 99%, #000 101%) 50% 16px/64px calc(51% - 16px) repeat-x,
+    radial-gradient(16px at 50% calc(100% - 22px), #000 99%, #0000 101%) calc(50% - 32px) 100%/64px 51% repeat-x,
+    radial-gradient(16px at 50% calc(100% + 6px), #0000 99%, #000 101%) 50% calc(100% - 16px)/64px calc(51% - 16px) repeat-x;
+  -webkit-mask: var(--mask);
+          mask: var(--mask);
+}

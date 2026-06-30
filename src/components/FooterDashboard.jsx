@@ -1,0 +1,68 @@
+import React from 'react';
+
+const FooterDashboard = () => {
+  return (
+    <footer className="w-full bg-[#133A2F] pt-24 md:pt-32 px-4 md:px-12 flex flex-col items-center overflow-hidden border-t border-[var(--border-soft)] relative">
+      
+      {/* Background Graphic & Blueprint Line */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--color-brand-green)]/60 rounded-full blur-[120px] pointer-events-none"></div>
+      
+      <div className="absolute inset-0 opacity-[0.02]" style={{
+         backgroundImage: `linear-gradient(rgba(255, 255, 255, 1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 1) 1px, transparent 1px)`,
+         backgroundSize: '40px 40px'
+      }}></div>
+
+      {/* Footer Top Grid */}
+      <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16 mb-24 relative z-10">
+        
+        <div className="flex flex-col gap-6 max-w-md">
+           <h3 className="font-serif-heading text-[48px] md:text-[64px] text-[var(--color-surface)] leading-[0.9] tracking-tight">Join 1200+ <br/><span className="text-[var(--color-accent-sand)] italic">verified students.</span></h3>
+           <p className="font-sans-body text-[16px] text-white/70 leading-relaxed max-w-sm">
+             The only digital platform built exclusively for Jabalpur Engineering College. Enter your enrollment number to get started.
+           </p>
+           
+           <div className="flex bg-[#0A221B] rounded-full p-1.5 mt-4 border border-white/10 focus-within:border-white/30 transition-colors max-w-sm shadow-inner">
+              <input 
+                 type="text" 
+                 placeholder="Enrollment Number (e.g. 0201CS...)" 
+                 className="flex-1 bg-transparent px-4 py-2 font-sans-body text-[14px] outline-none placeholder:text-white/30 text-white"
+              />
+              <button className="px-6 py-2 bg-[var(--color-accent-sand)] text-[var(--color-text-primary)] font-sans-body font-medium text-[14px] rounded-full hover:bg-white transition-colors">
+                 Join Waitlist
+              </button>
+           </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-16 md:gap-32 pt-4">
+           <div className="flex flex-col gap-4">
+              <h4 className="text-[12px] font-semibold tracking-[0.15em] uppercase text-[var(--color-accent-sand)] mb-2">Platform</h4>
+              <a href="#" className="font-sans-body text-[15px] text-white/80 hover:text-white transition-all">Marketplace</a>
+              <a href="#" className="font-sans-body text-[15px] text-white/80 hover:text-white transition-all">Announcements</a>
+              <a href="#" className="font-sans-body text-[15px] text-white/80 hover:text-white transition-all">Notes & Resources</a>
+           </div>
+           <div className="flex flex-col gap-4">
+              <h4 className="text-[12px] font-semibold tracking-[0.15em] uppercase text-[var(--color-accent-sand)] mb-2">Legal</h4>
+              <a href="#" className="font-sans-body text-[15px] text-white/80 hover:text-white transition-all">Privacy Policy</a>
+              <a href="#" className="font-sans-body text-[15px] text-white/80 hover:text-white transition-all">Terms of Service</a>
+           </div>
+        </div>
+      </div>
+      
+      {/* Monumental Typography Logo */}
+      <div className="w-full flex items-end justify-center -mb-[4vw] md:-mb-[6vw] pointer-events-none relative z-10">
+         <h1 className="font-serif-heading text-[22vw] leading-[0.75] text-[var(--color-surface)] opacity-10 tracking-tighter">
+            APNAJEC
+         </h1>
+      </div>
+
+    </footer>
+  );
+};
+
+export default FooterDashboard;
+
+
+
+
+
+

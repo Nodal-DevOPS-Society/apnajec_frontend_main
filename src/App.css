@@ -1,1 +1,78 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Premium Product Palette */
+  --color-bg: #F6F4EF;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B6B6B;
+  --color-brand-green: #184A3D;
+  --color-support-green: #2D6653;
+  --color-accent-sand: #D8CCB8;
+  --color-success: #3B7D4F;
+  --color-muted-bronze: #C87941;
+  
+  --border-soft: rgba(0, 0, 0, 0.08);
+  --border-medium: rgba(0, 0, 0, 0.12);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  
+  /* Blueprint Grid & Subtle Grain - Made almost invisible (1.5% opacity) */
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.015'/%3E%3C/svg%3E");
+  background-size: 40px 40px, 40px 40px, auto;
+  background-position: center center;
+}
+
+/* Typography Overrides */
+.font-serif-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.font-sans-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Arc-Browser Inspired Organic Shapes */
+.shape-organic {
+  border-radius: 24px;
+  /* Subtle inward curve on the top right, replicating folded paper / Arc tabs */
+  clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+}
+
+.shape-organic-lg {
+  border-radius: 32px;
+  clip-path: polygon(0 0, calc(100% - 64px) 0, 100% 64px, 100% 100%, 0 100%);
+}
+
+.shape-ticket {
+  border-radius: 24px;
+  clip-path: polygon(
+    0 0, 100% 0, 100% calc(50% - 16px), 
+    calc(100% - 16px) 50%, 100% calc(50% + 16px), 
+    100% 100%, 0 100%, 0 calc(50% + 16px), 
+    16px 50%, 0 calc(50% - 16px)
+  );
+}
+
+/* Premium Borders */
+.border-premium {
+  border: 1px solid var(--border-soft);
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
