@@ -218,3 +218,78 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   CAMPUS HUB — DASHBOARD DESIGN LANGUAGE
+   Mobile-first authenticated experience. Reuses the palette,
+   radius, elevation and motion tokens defined above.
+   ============================================================ */
+
+/* Blueprint substrate for floating panels (sidebar, sheets). Barely-there
+   engineering grid + registration coordinates at ~2% opacity. */
+.campus-blueprint {
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(rgba(24, 74, 61, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 74, 61, 0.025) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center top;
+}
+
+/* The dashboard canvas — warm paper with an even fainter campus grid. */
+.campus-canvas {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Frosted floating card used across the shell. */
+.campus-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-medium);
+}
+
+/* ---- Motion primitives (reduced-motion aware) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(14px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sheet-up {
+    0% { transform: translateY(100%); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes slide-over {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes overlay-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Cards fade upward, gently staggered via inline animation-delay. */
+  .animate-fade-up { animation: fade-up 0.55s var(--ease-premium) both; }
+  .animate-sheet-up { animation: sheet-up 0.4s var(--ease-premium) both; }
+  .animate-slide-over { animation: slide-over 0.4s var(--ease-premium) both; }
+  .animate-overlay-in { animation: overlay-in 0.3s ease both; }
+  .animate-pop-in { animation: pop-in 0.35s var(--ease-premium) both; }
+}
+
+/* Hide scrollbars on horizontal chip/scroll rails while keeping scroll. */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Arc-style sliding active indicator for the desktop sidebar. */
+.nav-indicator {
+  transition: top 0.4s var(--ease-premium), height 0.4s var(--ease-premium),
+    opacity 0.3s ease;
+}
