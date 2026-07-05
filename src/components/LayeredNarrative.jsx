@@ -1,4 +1,6 @@
 import React from 'react';
+import SectionMarker from './brand/SectionMarker';
+import CornerMarks from './brand/CornerMarks';
 
 const LayeredNarrative = () => {
   return (
@@ -11,8 +13,8 @@ const LayeredNarrative = () => {
          
          {/* Left Layer - The Problem (Chaos) */}
          <div className="w-full md:w-5/12 relative z-10 flex flex-col gap-6">
-            <h3 className="text-[12px] font-semibold tracking-[0.2em] text-[var(--color-text-secondary)] uppercase mb-4">The Reality</h3>
-            
+            <SectionMarker index="01" label="The Reality" tone="bronze" figure="FIG.01 / CHAOS" />
+
             <h2 className="font-serif-heading text-[56px] md:text-[72px] text-[var(--color-text-primary)] leading-[0.9] mb-8">
                Campus shouldn't<br />
                live in <span className="text-[var(--color-muted-bronze)] italic">12</span> <br />
@@ -54,8 +56,9 @@ const LayeredNarrative = () => {
          </div>
 
          {/* Right Layer - The Solution (Clarity) */}
-         <div className="w-full md:w-6/12 bg-[var(--color-surface)] p-12 md:p-16 border border-[var(--border-medium)] shape-organic-lg shadow-[0_32px_64px_rgba(0,0,0,0.08)] relative z-20 transform md:-translate-x-8">
-            <h3 className="text-[12px] font-semibold tracking-[0.2em] text-[var(--color-brand-green)] uppercase mb-8">The Solution</h3>
+         <div className="group w-full md:w-6/12 bg-[var(--color-surface)] p-12 md:p-16 border border-[var(--border-medium)] shape-organic-lg shadow-[0_32px_64px_rgba(0,0,0,0.08)] relative z-20 transform md:-translate-x-8">
+            <CornerMarks corners={['tl', 'bl', 'br']} />
+            <SectionMarker index="02" label="The Solution" figure="FIG.02 / ORDER" className="mb-8" />
             <h2 className="font-serif-heading text-[64px] md:text-[84px] text-[var(--color-text-primary)] leading-[0.9] mb-8">One verified <br/> ecosystem.</h2>
             <p className="font-sans-body text-[18px] text-[var(--color-text-secondary)] leading-relaxed mb-10">
               Only students with a valid Jabalpur Engineering College enrollment number can access APNAJEC. Everything is organized by Branch, Semester, and Subject. Zero spam.

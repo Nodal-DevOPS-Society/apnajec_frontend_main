@@ -1,16 +1,43 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <div className="fixed top-6 left-0 w-full z-50 flex justify-center px-4 pointer-events-none">
-      <nav className="pointer-events-auto bg-white/70 backdrop-blur-2xl border border-[var(--border-medium)] shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-full px-2 py-2 flex items-center gap-12 transition-all hover:shadow-[0_16px_56px_rgba(0,0,0,0.12)]">
-        
+    <div
+      className={`fixed left-0 w-full z-50 flex justify-center px-4 pointer-events-none transition-all duration-300 ${
+        scrolled ? 'top-3' : 'top-6'
+      }`}
+    >
+      <nav
+        className={`pointer-events-auto bg-white/70 backdrop-blur-2xl border border-[var(--border-medium)] rounded-full px-2 flex items-center gap-12 transition-all duration-300 hover:shadow-[0_16px_56px_rgba(0,0,0,0.12)] ${
+          scrolled
+            ? 'py-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.10)]'
+            : 'py-2 shadow-[0_12px_40px_rgba(0,0,0,0.08)]'
+        }`}
+      >
+
         {/* Logo */}
         <div className="flex items-center gap-3 pl-4">
-          <div className="w-8 h-8 rounded-full bg-[var(--color-brand-green)] flex items-center justify-center text-[var(--color-surface)] font-serif-heading font-semibold text-xl leading-none shadow-sm">
+          <div
+            className={`rounded-full bg-[var(--color-brand-green)] flex items-center justify-center text-[var(--color-surface)] font-serif-heading font-semibold leading-none shadow-sm transition-all duration-300 ${
+              scrolled ? 'w-7 h-7 text-lg' : 'w-8 h-8 text-xl'
+            }`}
+          >
             A
           </div>
-          <span className="font-serif-heading font-semibold text-2xl text-[var(--color-text-primary)] tracking-tight pt-1">
+          <span
+            className={`font-serif-heading font-semibold text-[var(--color-text-primary)] tracking-tight pt-1 transition-all duration-300 ${
+              scrolled ? 'text-xl' : 'text-2xl'
+            }`}
+          >
             APNAJEC
           </span>
         </div>
