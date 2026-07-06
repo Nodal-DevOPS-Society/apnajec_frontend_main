@@ -22,6 +22,9 @@ const Landing = () => {
   // transform-based hover/float animations. Honours reduced-motion.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Pointer parallax is meaningless on touch/small screens — skip the
+    // listeners entirely below the desktop breakpoint to save work.
+    if (!window.matchMedia('(min-width: 1024px)').matches) return;
 
     const layers = [
       { ref: dashRef, depth: 6 },
@@ -67,19 +70,19 @@ const Landing = () => {
       <Navbar />
       <ScrollProgress />
       
-      <main className="flex-1 flex flex-col w-full max-w-[1600px] mx-auto overflow-hidden px-4 md:px-12 pt-40 pb-0">
+      <main className="flex-1 flex flex-col w-full max-w-[1600px] mx-auto overflow-hidden px-4 md:px-12 pt-28 sm:pt-40 pb-0">
         
         {/* HERO SECTION - The Dramatic Product Reveal */}
         <section className="w-full min-h-[85vh] relative flex flex-col xl:flex-row items-center mb-12 z-10">
           
           {/* Foreground Text Block (Massive Scale) */}
-          <div className="w-full xl:w-1/2 relative z-20 pt-16 xl:pt-0 pr-8">
-            <h1 className="text-[100px] md:text-[140px] font-serif-heading tracking-tighter leading-[0.8] mb-12 text-[var(--color-text-primary)]">
+          <div className="w-full xl:w-1/2 relative z-20 pt-8 sm:pt-16 xl:pt-0 pr-0 sm:pr-8">
+            <h1 className="text-[52px] sm:text-[80px] md:text-[110px] xl:text-[140px] font-serif-heading tracking-tighter leading-[0.85] sm:leading-[0.8] mb-8 sm:mb-12 text-[var(--color-text-primary)]">
               Campus.<br />
               <span className="text-[var(--color-brand-green)] italic">Reimagined.</span>
             </h1>
             
-            <p className="text-[20px] md:text-[24px] max-w-lg text-[var(--color-text-secondary)] leading-relaxed mb-12 border-l-2 border-[var(--color-brand-green)] pl-6">
+            <p className="text-[17px] sm:text-[20px] md:text-[24px] max-w-lg text-[var(--color-text-secondary)] leading-relaxed mb-8 sm:mb-12 border-l-2 border-[var(--color-brand-green)] pl-4 sm:pl-6">
               Built exclusively for verified JEC students. Books, notes, and campus updates — one private place.
             </p>
             
@@ -108,10 +111,11 @@ const Landing = () => {
           </div>
 
           {/* Background CSS Product Mockup (Vibrant & Real) */}
-          <div className="w-full xl:w-1/2 relative mt-24 xl:mt-0 h-[500px] md:h-[600px]">
+          <div className="w-full xl:w-1/2 relative mt-16 sm:mt-24 xl:mt-0 h-[470px] sm:h-[500px] md:h-[600px]">
              
-             {/* The Dashboard App Window */}
-             <div ref={dashRef} className="parallax-layer absolute right-0 top-0 w-full max-w-2xl aspect-[16/10] bg-[#FAFAFA] rounded-[32px] border border-[var(--border-medium)] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.25)] overflow-hidden flex flex-col z-0 transition-transform duration-700 hover:scale-[1.02]">
+             {/* The Dashboard App Window — taller, non-locked ratio on phones so
+                 the marketplace cards aren't clipped by the window edge. */}
+             <div ref={dashRef} className="parallax-layer absolute right-0 top-0 w-full max-w-2xl h-[300px] aspect-auto sm:h-auto sm:aspect-[16/10] bg-[#FAFAFA] rounded-[32px] border border-[var(--border-medium)] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.25)] overflow-hidden flex flex-col z-0 transition-transform duration-700 hover:scale-[1.02]">
                 
                 {/* App Header */}
                 <div className="h-14 border-b border-[var(--border-medium)] flex items-center justify-between px-6 bg-[var(--color-surface)]">
@@ -126,8 +130,8 @@ const Landing = () => {
 
                 {/* App Body */}
                 <div className="flex-1 flex bg-[#FAFAFA]">
-                   {/* Sidebar */}
-                   <div className="w-56 border-r border-[var(--border-medium)] p-6 flex flex-col gap-6 bg-[var(--color-surface)]">
+                   {/* Sidebar — hidden on phones so the marketplace preview has room */}
+                   <div className="hidden sm:flex w-56 border-r border-[var(--border-medium)] p-6 flex-col gap-6 bg-[var(--color-surface)]">
                       <div className="text-[12px] font-semibold tracking-widest text-[var(--color-text-secondary)] uppercase mb-2">Platform</div>
                       <div className="flex items-center gap-3 text-[14px] text-[var(--color-text-primary)] font-medium bg-[var(--color-brand-green)]/10 text-[var(--color-brand-green)] p-2 rounded-lg">Marketplace</div>
                       <div className="flex items-center gap-3 text-[14px] text-[var(--color-text-secondary)] font-medium p-2">Announcements</div>
@@ -135,11 +139,11 @@ const Landing = () => {
                    </div>
 
                    {/* Main Content Area */}
-                   <div className="flex-1 p-8 overflow-hidden relative">
-                      <div className="text-[24px] font-serif-heading mb-6">Marketplace</div>
+                   <div className="flex-1 p-4 sm:p-8 overflow-hidden relative">
+                      <div className="text-[18px] sm:text-[24px] font-serif-heading mb-4 sm:mb-6">Marketplace</div>
                       
                       {/* Marketplace Cards */}
-                      <div className="flex gap-4">
+                      <div className="flex gap-3 sm:gap-4">
                          {/* Card 1 */}
                          <div className="bg-[var(--color-surface)] p-4 rounded-xl border border-[var(--border-soft)] shadow-sm flex-1">
                             <div className="aspect-video bg-[var(--color-muted-bronze)]/20 rounded-lg mb-3 flex items-center justify-center text-[var(--color-muted-bronze)]">
@@ -165,8 +169,8 @@ const Landing = () => {
              </div>
 
              {/* Floating Engineering Detail (Blueprint Note) — gently floats */}
-             <div ref={noteRef} className="parallax-layer absolute -left-12 md:left-4 bottom-24 z-10 animate-float-soft">
-                <div className="bg-[var(--color-surface)] border border-[var(--border-medium)] p-5 shape-organic shadow-2xl flex gap-4 items-center transform -rotate-3">
+             <div ref={noteRef} className="parallax-layer absolute left-2 md:left-4 bottom-4 sm:bottom-24 z-10 animate-float-soft max-w-[85%] sm:max-w-none">
+                <div className="bg-[var(--color-surface)] border border-[var(--border-medium)] p-4 sm:p-5 shape-organic shadow-2xl flex gap-3 sm:gap-4 items-center transform -rotate-3">
                    <div className="w-14 h-14 rounded-full bg-[var(--color-brand-green)] text-[var(--color-accent-sand)] flex items-center justify-center font-serif-heading text-2xl">A</div>
                    <div className="flex flex-col">
                       <span className="text-[15px] font-medium text-[var(--color-text-primary)]">New Note Uploaded</span>

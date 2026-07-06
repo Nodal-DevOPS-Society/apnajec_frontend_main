@@ -27,7 +27,7 @@ const Testimonials = () => {
     <div className="w-full max-w-6xl mx-auto px-4 py-24 md:py-28 relative">
       <div className="max-w-2xl mb-16">
         <SectionMarker index="06" label="Student Voices" figure="FIG.06 / FIELD NOTES" tone="bronze" />
-        <h2 className="font-serif-heading text-[52px] md:text-[76px] text-[var(--color-text-primary)] leading-[0.9]">
+        <h2 className="font-serif-heading text-[34px] sm:text-[52px] md:text-[76px] text-[var(--color-text-primary)] leading-[0.9]">
           Heard around <span className="text-[var(--color-brand-green)] italic">campus.</span>
         </h2>
       </div>

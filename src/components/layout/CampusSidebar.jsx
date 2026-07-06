@@ -49,9 +49,13 @@ const CampusSidebar = () => {
     >
       {/* Brand mark */}
       <div className="flex items-center gap-3 px-4 h-16 shrink-0 overflow-hidden">
-        <div className="w-10 h-10 shrink-0 rounded-xl bg-[var(--color-brand-green)] text-white
-          grid place-items-center font-serif-heading text-xl">
-          A
+        <div className="w-10 h-10 shrink-0 rounded-xl bg-[var(--color-brand-green)] grid place-items-center">
+          <img
+            src="/logo-mark.png"
+            alt="APNAJEC logo"
+            className="w-full h-full object-contain p-1.5"
+            style={{ filter: 'brightness(0) invert(1)' }}
+          />
         </div>
         <div
           className={`min-w-0 transition-all duration-300 ${

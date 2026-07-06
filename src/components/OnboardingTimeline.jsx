@@ -13,7 +13,7 @@ const OnboardingTimeline = () => {
     <div className="w-full max-w-6xl mx-auto px-4 py-24 md:py-28 relative">
       <div className="max-w-2xl mb-16">
         <SectionMarker index="05" label="Getting In" figure="FIG.05 / ONBOARDING" />
-        <h2 className="font-serif-heading text-[52px] md:text-[76px] text-[var(--color-text-primary)] leading-[0.9]">
+        <h2 className="font-serif-heading text-[34px] sm:text-[52px] md:text-[76px] text-[var(--color-text-primary)] leading-[0.9]">
           From enrollment <br className="hidden md:block" />
           to <span className="text-[var(--color-muted-bronze)] italic">access.</span>
         </h2>

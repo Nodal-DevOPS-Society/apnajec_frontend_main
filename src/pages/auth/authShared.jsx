@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMediaQuery } from '../../hooks/useUI';
 
 /* ─────────────────────────────────────────────
    Shared auth building blocks
@@ -18,10 +19,12 @@ export const SEMESTERS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'
 ───────────────────────────────────────────── */
 export function AuthShell({ active, children }) {
   const navigate = useNavigate();
+  const isMobile = useMediaQuery('(max-width: 1023px)');
 
-  /* 3-D tilt */
+  /* 3-D tilt — desktop pointer only */
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const onMove = e => {
+    if (isMobile) return;
     const r = e.currentTarget.getBoundingClientRect();
     setTilt({
       x: ((e.clientY - r.top) / r.height - 0.5) * 8,
@@ -30,65 +33,78 @@ export function AuthShell({ active, children }) {
   };
 
   return (
-    <div style={s.page}>
-      {/* ── LEFT PANEL — dark green ── */}
-      <div style={s.leftPanel}>
+    <div style={{ ...s.page, ...(isMobile ? s.pageMobile : {}) }}>
+      {/* ── LEFT PANEL — dark green. On mobile it becomes a slim top banner. ── */}
+      <div style={{ ...s.leftPanel, ...(isMobile ? s.leftPanelMobile : {}) }}>
         {/* header */}
         <div style={s.leftHeader}>
           <div style={s.logoWrap}>
-            <span style={s.logoCircle}>A</span>
+            <img
+              src="/logo-mark.png"
+              alt="APNAJEC logo"
+              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 4, filter: 'brightness(0) invert(1)' }}
+            />
           </div>
           <span style={s.secureLabel}>SECURE PORTAL ACCESS</span>
         </div>
 
-        {/* hero text */}
-        <div style={s.heroWrap}>
-          <h1 style={s.heroH1}>Campus.<br />Reimagined.</h1>
-          <p style={s.heroSub}>
-            Built exclusively for verified JEC students. Access books,
-            notes, and campus updates — one private space.
-          </p>
-          <div style={s.heroBadges}>
-            <div style={s.heroBadge}>
-              <span style={{ ...s.dot, background: '#4ade80' }} />
-              <div>
-                <p style={s.bLabel}>PORTAL CORE</p>
-                <p style={s.bVal}>ONLINE</p>
+        {/* hero text — hidden on mobile to keep the banner compact */}
+        {!isMobile && (
+          <>
+            <div style={s.heroWrap}>
+              <h1 style={s.heroH1}>Campus.<br />Reimagined.</h1>
+              <p style={s.heroSub}>
+                Built exclusively for verified JEC students. Access books,
+                notes, and campus updates — one private space.
+              </p>
+              <div style={s.heroBadges}>
+                <div style={s.heroBadge}>
+                  <span style={{ ...s.dot, background: '#4ade80' }} />
+                  <div>
+                    <p style={s.bLabel}>PORTAL CORE</p>
+                    <p style={s.bVal}>ONLINE</p>
+                  </div>
+                </div>
+                <div style={s.heroBadge}>
+                  <span style={{ ...s.dot, background: '#D8CCB8' }} />
+                  <div>
+                    <p style={s.bLabel}>ACCOUNT ACCESS</p>
+                    <p style={s.bVal}>SHIELD LEVEL 3</p>
+                  </div>
+                </div>
               </div>
             </div>
-            <div style={s.heroBadge}>
-              <span style={{ ...s.dot, background: '#D8CCB8' }} />
-              <div>
-                <p style={s.bLabel}>ACCOUNT ACCESS</p>
-                <p style={s.bVal}>SHIELD LEVEL 3</p>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <p style={s.footNote}>JABALPUR ENGINEERING COLLEGE · EST. 1947</p>
+            <p style={s.footNote}>JABALPUR ENGINEERING COLLEGE · EST. 1947</p>
 
-        {/* decorative wave blob that bleeds into right */}
-        <div style={s.waveBlob} />
+            {/* decorative wave blob that bleeds into right */}
+            <div style={s.waveBlob} />
+          </>
+        )}
       </div>
 
       {/* ── RIGHT PANEL — light sage ── */}
-      <div style={s.rightPanel}>
+      <div style={{ ...s.rightPanel, ...(isMobile ? s.rightPanelMobile : {}) }}>
         {/* background grid texture */}
         <div style={s.gridOverlay} />
 
-        {/* decorative circles behind the card */}
-        <div style={s.decorCircleOuter} />
-        <div style={s.decorCircleInner} />
-
-        {/* small green circle bridging from left panel, behind the card */}
-        <div style={s.bridgeCircle} />
+        {/* decorative circles behind the card — desktop only (they overflow phones) */}
+        {!isMobile && (
+          <>
+            <div style={s.decorCircleOuter} />
+            <div style={s.decorCircleInner} />
+            <div style={s.bridgeCircle} />
+          </>
+        )}
 
         {/* Floating glass card */}
         <div
           style={{
             ...s.card,
-            transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateZ(0)`,
+            ...(isMobile ? s.cardMobile : {}),
+            transform: isMobile
+              ? 'none'
+              : `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateZ(0)`,
           }}
           onMouseMove={onMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
@@ -227,6 +243,15 @@ export const s = {
     fontFamily: "'Inter', sans-serif",
     overflow: 'hidden',
   },
+  /* mobile: stack the panels vertically, allow vertical scroll, clip any
+     horizontal bleed (decorative elements, banners) so the page never
+     scrolls sideways. */
+  pageMobile: {
+    flexDirection: 'column',
+    minHeight: '100dvh',
+    overflowY: 'visible',
+    overflowX: 'clip',
+  },
 
   /* ── LEFT — dark green ── */
   leftPanel: {
@@ -237,6 +262,11 @@ export const s = {
     padding: '36px 40px',
     position: 'relative',
     overflow: 'hidden',
+  },
+  /* mobile: slim branded top banner instead of a full-height column */
+  leftPanelMobile: {
+    flex: '0 0 auto',
+    padding: 'calc(env(safe-area-inset-top) + 20px) 24px 20px',
   },
   leftHeader: {
     display: 'flex', alignItems: 'center', gap: 12,
@@ -294,6 +324,13 @@ export const s = {
     position: 'relative',
     padding: '40px 32px',
     overflow: 'hidden',
+  },
+  /* mobile: grow to fill remaining height, comfortable side padding */
+  rightPanelMobile: {
+    flex: '1 1 auto',
+    alignItems: 'flex-start',
+    padding: '28px 18px calc(env(safe-area-inset-bottom) + 32px)',
+    overflow: 'visible',
   },
 
   /* subtle grid texture on right */
@@ -361,6 +398,17 @@ export const s = {
     maxHeight: '88vh',
     scrollbarWidth: 'none',
     zIndex: 2,
+  },
+  /* mobile: full-width card, tighter padding, let the page scroll instead
+     of trapping content inside a fixed-height glass panel */
+  cardMobile: {
+    maxWidth: 460,
+    margin: '0 auto',
+    padding: '24px 20px',
+    borderRadius: 20,
+    maxHeight: 'none',
+    overflowY: 'visible',
+    willChange: 'auto',
   },
   cardShine: {
     position: 'absolute', inset: 0, pointerEvents: 'none', borderRadius: 'inherit',

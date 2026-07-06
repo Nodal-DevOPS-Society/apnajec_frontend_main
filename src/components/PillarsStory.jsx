@@ -12,14 +12,14 @@ const PillarsStory = () => {
          {/* Title Section */}
          <div className="col-span-1 md:col-span-12 mb-8 md:mb-16">
             <SectionMarker index="03" label="The Platform" figure="FIG.03 / SYSTEM" className="max-w-2xl" />
-            <h2 className="font-serif-heading text-[56px] md:text-[84px] text-[var(--color-text-primary)] leading-[0.9] max-w-2xl mb-8">
+            <h2 className="font-serif-heading text-[36px] sm:text-[56px] md:text-[84px] text-[var(--color-text-primary)] leading-[0.9] max-w-2xl mb-8">
                Everything JEC. <br />
                <span className="text-[var(--color-muted-bronze)] italic">One place.</span>
             </h2>
          </div>
 
          {/* Marketplace (Bento Block - Large Left) Grounded */}
-         <div className="col-span-1 md:col-span-7 bg-[var(--color-surface)] border-2 border-[var(--color-brand-green)] rounded-[24px] p-8 md:p-12 relative overflow-hidden group">
+         <div className="col-span-1 md:col-span-7 bg-[var(--color-surface)] border-2 border-[var(--color-brand-green)] rounded-[24px] p-6 sm:p-8 md:p-12 relative overflow-hidden group">
             {/* Background Engineering lines */}
             <div className="absolute right-0 bottom-0 opacity-[0.08] font-mono-tech text-[180px] leading-none pointer-events-none text-[var(--color-brand-green)] -mr-8 -mb-12 select-none">01</div>
             
@@ -28,8 +28,8 @@ const PillarsStory = () => {
               Buy and sell engineering books, drafters, calculators, and lab coats exclusively with verified JEC peers.
             </p>
             
-            {/* UI Mockup for Marketplace */}
-            <div className="w-full flex gap-6 mt-8 relative z-10">
+            {/* UI Mockup for Marketplace — stacked on phones, fanned on larger screens */}
+            <div className="w-full flex flex-col sm:flex-row gap-4 sm:gap-6 mt-8 relative z-10">
                <div className="group/card bg-[var(--color-bg)] p-5 rounded-2xl border border-[var(--border-soft)] flex-1 transform transition-transform group-hover:-translate-y-2 group-hover:rotate-1 overflow-hidden">
                   <div className="aspect-[4/3] bg-[var(--color-muted-bronze)]/20 rounded-xl mb-4 flex items-center justify-center text-[var(--color-muted-bronze)]">
                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -55,7 +55,7 @@ const PillarsStory = () => {
                   </div>
                </div>
                
-               <div className="group/card bg-[var(--color-bg)] p-5 rounded-2xl border border-[var(--border-soft)] flex-1 transform transition-transform group-hover:-translate-y-4 group-hover:-rotate-2 mt-8 overflow-hidden">
+               <div className="group/card bg-[var(--color-bg)] p-5 rounded-2xl border border-[var(--border-soft)] flex-1 transform transition-transform group-hover:-translate-y-4 group-hover:-rotate-2 sm:mt-8 overflow-hidden">
                   <div className="aspect-[4/3] bg-[var(--color-accent-sand)] rounded-xl mb-4 flex items-center justify-center text-[var(--color-text-primary)]">
                      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
                   </div>
@@ -83,7 +83,7 @@ const PillarsStory = () => {
          </div>
 
          {/* Notes (Bento Block - Tall Right) Floating & Folded Paper & Overlapping */}
-         <div className="col-span-1 md:col-span-5 bg-[var(--color-brand-green)] rounded-[32px] shape-organic p-8 md:p-12 shadow-[0_32px_64px_rgba(0,0,0,0.2)] flex flex-col justify-between group transform md:-translate-y-12 z-20 relative overflow-hidden">
+         <div className="col-span-1 md:col-span-5 bg-[var(--color-brand-green)] rounded-[32px] shape-organic p-6 sm:p-8 md:p-12 shadow-[0_32px_64px_rgba(0,0,0,0.2)] flex flex-col justify-between group transform md:-translate-y-12 z-20 relative overflow-hidden">
             <div className="absolute right-0 bottom-0 opacity-[0.07] font-mono-tech text-[180px] leading-none pointer-events-none text-white -mr-6 -mb-10 select-none">02</div>
             <div>
                <h3 className="font-serif-heading text-[40px] text-[var(--color-surface)] mb-4">Notes</h3>
@@ -132,7 +132,7 @@ const PillarsStory = () => {
          </div>
 
          {/* Announcements (Bento Block - Wide Bottom) Ticket Style */}
-         <div className="col-span-1 md:col-span-12 bg-[var(--color-panel-warm)] shape-ticket p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row gap-12 items-center group mt-8 md:mt-6 z-10">
+         <div className="col-span-1 md:col-span-12 bg-[var(--color-panel-warm)] shape-ticket p-6 sm:p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row gap-8 md:gap-12 items-center group mt-8 md:mt-6 z-10">
             {/* Notebook Margin Line */}
             <div className="absolute left-8 md:left-12 top-0 bottom-0 w-[1px] bg-[var(--border-medium)] z-0"></div>
             <div className="absolute right-0 bottom-0 opacity-[0.06] font-mono-tech text-[180px] leading-none pointer-events-none text-[var(--color-brand-green)] -mr-6 -mb-12 select-none">03</div>

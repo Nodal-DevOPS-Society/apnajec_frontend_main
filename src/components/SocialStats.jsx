@@ -29,7 +29,7 @@ const SocialStats = () => {
                   target={stat.target}
                   decimals={stat.decimals || 0}
                   suffix={stat.suffix}
-                  className="font-serif-heading text-[48px] md:text-[64px] leading-none tracking-tight"
+                  className="font-serif-heading text-[40px] sm:text-[48px] md:text-[64px] leading-none tracking-tight"
                   style={{
                     color:
                       stat.tone === 'brand'

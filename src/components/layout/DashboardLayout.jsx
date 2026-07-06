@@ -36,7 +36,7 @@ const DashboardLayout = () => {
   }, []);
 
   return (
-    <div className="min-h-screen campus-canvas text-[var(--color-text-primary)] font-sans-body">
+    <div className="min-h-screen campus-canvas text-[var(--color-text-primary)] font-sans-body overflow-x-clip">
       <CampusSidebar />
 
       {/* Content column — offset for the floating sidebar on desktop. */}
