@@ -10,9 +10,9 @@ const EmptyState = ({ icon = 'book', title, hint, actionLabel, to, onAction }) =
   return (
     <div className="flex flex-col items-center text-center py-12 px-6">
       {/* Blueprint medallion */}
-      <div className="relative w-20 h-20 mb-5 grid place-items-center rounded-full campus-blueprint border border-[var(--border-medium)]">
+      <div className="relative w-20 h-20 mb-5 flex items-center justify-center rounded-full campus-blueprint border border-[var(--border-medium)]">
         <span className="blueprint-cross absolute inset-3 rounded-full opacity-60" />
-        <Icon name={icon} size={30} className="text-[var(--color-brand-green)] relative" />
+        <Icon name={icon} size={30} className="text-[var(--color-brand-green)] relative block" />
       </div>
 
       <h3 className="font-serif-heading text-[22px] text-[var(--color-text-primary)] mb-1">{title}</h3>

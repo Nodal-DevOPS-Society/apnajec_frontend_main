@@ -9,6 +9,8 @@ import Notes from './pages/Notes';
 import Announcements from './pages/Announcements';
 import Profile from './pages/Profile';
 import ComingSoon from './pages/ComingSoon';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
 
 import './App.css';
 
@@ -27,6 +29,10 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />} />
+
+        {/* Auth — public login & registration pages */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />

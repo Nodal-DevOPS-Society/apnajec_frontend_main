@@ -8,8 +8,8 @@ import TrustSection from '../components/TrustSection';
 import OnboardingTimeline from '../components/OnboardingTimeline';
 import Testimonials from '../components/Testimonials';
 import Roadmap from '../components/Roadmap';
-import WaitlistButton from '../components/brand/WaitlistButton';
 import ScrollProgress from '../components/brand/ScrollProgress';
+import { Link } from 'react-router-dom';
 
 const Landing = () => {
   const dashRef = useRef(null);
@@ -84,10 +84,15 @@ const Landing = () => {
             </p>
             
             <div className="flex gap-4 items-center">
-               <WaitlistButton
-                 className="group relative flex items-center gap-3 bg-[var(--color-brand-green)] text-[var(--color-surface)] px-10 py-4 rounded-full text-[16px] font-medium hover:bg-[var(--color-text-primary)] transition-all overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 disabled:translate-y-0 disabled:cursor-default"
-                 joinedClassName="!bg-[var(--color-success)] hover:!bg-[var(--color-success)]"
-               />
+               {/* Primary hero CTA — routes to the dashboard (was the waitlist button).
+                   TODO(auth): once auth lands, redirect unauthenticated users to /login first. */}
+               <Link
+                 to="/dashboard"
+                 className="group relative flex items-center gap-3 bg-[var(--color-brand-green)] text-[var(--color-surface)] px-10 py-4 rounded-full text-[16px] font-medium hover:bg-[var(--color-text-primary)] transition-all overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1"
+               >
+                 <span>Go to Dashboard</span>
+                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+               </Link>
             </div>
 
             {/* Engineering identity line — blueprint coordinates ground the page to campus */}

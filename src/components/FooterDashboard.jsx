@@ -1,5 +1,5 @@
 import React from 'react';
-import WaitlistButton from './brand/WaitlistButton';
+import { Link } from 'react-router-dom';
 
 const FooterDashboard = () => {
   return (
@@ -29,13 +29,15 @@ const FooterDashboard = () => {
                  placeholder="Enrollment Number (e.g. 0201CS...)"
                  className="flex-1 bg-transparent px-4 py-2 font-sans-body text-[14px] outline-none placeholder:text-white/30 text-white"
               />
-              <WaitlistButton
-                 label="Join Waitlist"
-                 joinedLabel="You're in ✓"
-                 showArrow={false}
+              {/* Enrollment CTA (was "Join Waitlist"). Routes to the dashboard for now.
+                  TODO(auth): once auth lands, pass the entered enrollment number to
+                  the registration flow (/register) instead of going straight to /dashboard. */}
+              <Link
+                 to="/dashboard"
                  className="flex items-center gap-1.5 px-6 py-2 bg-[var(--color-accent-sand)] text-[var(--color-text-primary)] font-sans-body font-medium text-[14px] rounded-full hover:bg-white transition-colors whitespace-nowrap"
-                 joinedClassName="!bg-white"
-              />
+              >
+                 Get Started
+              </Link>
            </div>
         </div>
 

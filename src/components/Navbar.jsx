@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -51,11 +52,14 @@ const Navbar = () => {
         
         {/* Actions */}
         <div className="flex items-center gap-2">
+          {/* TODO(auth): gate this behind login — show "Log in" when signed out
+              and route authenticated users to the dashboard. Left as-is for now. */}
           <a href="/login" className="hidden sm:block text-[14px] font-sans-body font-medium text-[var(--color-text-primary)] hover:text-[var(--color-text-secondary)] transition-colors px-4">Log in</a>
-          <button className="group relative flex items-center gap-2 bg-[var(--color-text-primary)] text-[var(--color-surface)] px-6 py-2.5 rounded-full text-[14px] font-sans-body font-medium hover:bg-[var(--color-brand-green)] transition-all overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5">
-            <span>Join Waitlist</span>
+          {/* Dashboard entry point (was "Join Waitlist"). */}
+          <Link to="/dashboard" className="group relative flex items-center gap-2 bg-[var(--color-text-primary)] text-[var(--color-surface)] px-6 py-2.5 rounded-full text-[14px] font-sans-body font-medium hover:bg-[var(--color-brand-green)] transition-all overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5">
+            <span>Dashboard</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </button>
+          </Link>
         </div>
         
       </nav>
